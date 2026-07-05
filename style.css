@@ -1,0 +1,375 @@
+/* ===========================
+   Fonts
+=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;600&display=swap');
+
+/* ===========================
+   Tokens
+=========================== */
+:root{
+  --ink-950:#14171c;
+  --panel-900:#1e232b;
+  --panel-800:#262c36;
+  --panel-700:#2f3641;
+
+  --brass-300:#eab776;
+  --brass-400:#d69a52;
+  --brass-500:#c2833f;
+
+  --crimson-500:#e2554c;
+  --crimson-600:#c8433b;
+
+  --moss-500:#5fb489;
+  --moss-600:#4a9c74;
+
+  --slate-300:#c3c9d4;
+  --slate-400:#8791a1;
+  --slate-600:#565f6d;
+
+  --lcd-bg:#1a1410;
+  --lcd-bg-deep:#120d0a;
+  --lcd-fg:#ffb454;
+  --lcd-fg-dim:#7a5a2c;
+
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+
+  --font-display:'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-mono:'JetBrains Mono', 'Consolas', monospace;
+  --font-body:'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ===========================
+   Base / Reset
+=========================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(214,154,82,0.10), transparent 60%),
+    var(--ink-950);
+  font-family:var(--font-body);
+  color:var(--slate-300);
+}
+
+/* ===========================
+   Card Layout
+=========================== */
+.card{
+  width:100%;
+  max-width:460px;
+  background:linear-gradient(180deg, var(--panel-900), var(--panel-800));
+  border-radius:var(--radius-lg);
+  border:1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.03) inset;
+  padding:32px 26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:26px;
+}
+
+/* ===========================
+   Header / Glyph
+=========================== */
+.header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-align:center;
+}
+
+.glyph{
+  position:relative;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:
+    conic-gradient(var(--brass-400) 0deg 3deg, transparent 3deg 30deg,
+    var(--brass-400) 30deg 33deg, transparent 33deg 60deg,
+    var(--brass-400) 60deg 63deg, transparent 63deg 90deg,
+    var(--brass-400) 90deg 93deg, transparent 93deg 120deg,
+    var(--brass-400) 120deg 123deg, transparent 123deg 150deg,
+    var(--brass-400) 150deg 153deg, transparent 153deg 180deg,
+    var(--brass-400) 180deg 183deg, transparent 183deg 210deg,
+    var(--brass-400) 210deg 213deg, transparent 213deg 240deg,
+    var(--brass-400) 240deg 243deg, transparent 243deg 270deg,
+    var(--brass-400) 270deg 273deg, transparent 273deg 300deg,
+    var(--brass-400) 300deg 303deg, transparent 303deg 330deg,
+    var(--brass-400) 330deg 333deg, transparent 333deg 360deg);
+  margin-bottom:6px;
+}
+
+.glyph-face{
+  position:absolute;
+  inset:6px;
+  border-radius:50%;
+  background:var(--ink-950);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.glyph-crown{
+  position:absolute;
+  top:-6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  background:var(--brass-300);
+}
+
+.title{
+  font-family:var(--font-display);
+  font-size:1.7rem;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  color:#f4f1ec;
+}
+
+.subtitle{
+  font-size:0.85rem;
+  color:var(--slate-400);
+}
+
+/* ===========================
+   LCD Display
+=========================== */
+.lcd{
+  width:100%;
+  background:linear-gradient(180deg, var(--lcd-bg), var(--lcd-bg-deep));
+  border-radius:var(--radius-md);
+  padding:20px 14px 14px;
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.7),
+    inset 0 0 0 1px rgba(255,180,84,0.06);
+}
+
+.lcd-inner{
+  font-family:var(--font-mono);
+  font-size:clamp(1.7rem, 6vw, 2.3rem);
+  font-weight:700;
+  letter-spacing:2px;
+  text-align:center;
+  color:var(--lcd-fg);
+  text-shadow:0 0 14px rgba(255,180,84,0.45);
+  font-variant-numeric:tabular-nums;
+}
+
+.lcd-labels{
+  display:flex;
+  justify-content:space-around;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed rgba(255,180,84,0.12);
+}
+
+.lcd-labels span{
+  font-size:0.65rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  color:var(--lcd-fg-dim);
+}
+
+/* ===========================
+   Controls
+=========================== */
+.controls{
+  width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.btn{
+  flex:1 1 100px;
+  min-width:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:13px 14px;
+  font-family:var(--font-body);
+  font-size:0.9rem;
+  font-weight:600;
+  border:none;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  color:#1a1410;
+  transition:filter 0.2s ease, transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow:0 2px 0 rgba(0,0,0,0.15) inset, 0 6px 14px -6px rgba(0,0,0,0.5);
+}
+
+.btn-icon{
+  font-size:0.8rem;
+  line-height:1;
+}
+
+.btn:hover:not(:disabled){
+  filter:brightness(1.08);
+  transform:translateY(-2px);
+}
+
+.btn:active:not(:disabled){
+  transform:translateY(0);
+}
+
+.btn:disabled{
+  opacity:0.35;
+  cursor:not-allowed;
+  color:rgba(255,255,255,0.5);
+}
+
+/* Button color palette */
+.btn-start,
+.btn-resume{
+  background:linear-gradient(180deg, var(--brass-300), var(--brass-500));
+}
+
+.btn-pause{
+  background:linear-gradient(180deg, #f3c98a, var(--brass-500));
+}
+
+.btn-reset{
+  background:linear-gradient(180deg, #ec7a72, var(--crimson-600));
+  color:#2a0f0d;
+}
+
+.btn-lap{
+  background:linear-gradient(180deg, #7fcba1, var(--moss-600));
+  color:#0d2418;
+}
+
+.btn-clear{
+  background:transparent;
+  color:var(--slate-400);
+  border:1px solid var(--slate-600);
+  padding:6px 14px;
+  font-size:0.78rem;
+  box-shadow:none;
+}
+.btn-clear:hover:not(:disabled){
+  color:var(--slate-300);
+  border-color:var(--slate-400);
+  filter:none;
+  transform:none;
+}
+
+/* ===========================
+   Laps Section
+=========================== */
+.laps-section{
+  width:100%;
+}
+
+.laps-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.laps-header h2{
+  font-family:var(--font-display);
+  font-size:1rem;
+  font-weight:600;
+  color:#f4f1ec;
+}
+
+.laps-list{
+  list-style:none;
+  max-height:200px;
+  overflow-y:auto;
+  border-radius:var(--radius-sm);
+  background:var(--panel-700);
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.laps-list li{
+  display:flex;
+  justify-content:space-between;
+  padding:11px 16px;
+  font-size:0.88rem;
+  font-family:var(--font-mono);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-variant-numeric:tabular-nums;
+  color:var(--slate-300);
+}
+
+.laps-list li:first-child{
+  color:var(--brass-300);
+  font-weight:600;
+}
+
+.laps-list li:last-child{
+  border-bottom:none;
+}
+
+.laps-empty{
+  text-align:center;
+  padding:16px;
+  color:var(--slate-600);
+  font-size:0.85rem;
+  font-family:var(--font-body);
+}
+
+/* Scrollbar styling */
+.laps-list::-webkit-scrollbar{
+  width:8px;
+}
+.laps-list::-webkit-scrollbar-thumb{
+  background-color:var(--panel-700);
+  border-radius:8px;
+}
+
+/* ===========================
+   Responsive Breakpoints
+=========================== */
+@media (max-width:600px){
+  .card{
+    padding:26px 18px;
+  }
+
+  .lcd-inner{
+    font-size:1.7rem;
+  }
+
+  .btn{
+    flex:1 1 80px;
+    font-size:0.82rem;
+    padding:11px 10px;
+  }
+}
+
+@media (max-width:380px){
+  .title{
+    font-size:1.4rem;
+  }
+
+  .lcd-inner{
+    letter-spacing:1px;
+  }
+
+  .btn{
+    flex:1 1 45%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .btn{ transition:none; }
+}

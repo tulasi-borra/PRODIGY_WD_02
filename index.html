@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="card">
+
+    <!-- Header with stopwatch glyph -->
+    <div class="header">
+      <div class="glyph" aria-hidden="true">
+        <span class="glyph-crown"></span>
+        <span class="glyph-face">
+          <span class="tick"></span>
+          <span class="tick"></span>
+          <span class="tick"></span>
+          <span class="tick"></span>
+        </span>
+      </div>
+      <h1 class="title">Stopwatch</h1>
+      <p class="subtitle">Precision timing, one lap at a time</p>
+    </div>
+
+    <!-- Time Display (LCD panel) -->
+    <div class="lcd">
+      <div class="lcd-inner" id="display" aria-live="polite">00 : 00 : 00 : 00</div>
+      <div class="lcd-labels">
+        <span>HRS</span><span>MIN</span><span>SEC</span><span>MS</span>
+      </div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="controls">
+      <button id="startBtn" class="btn btn-start">
+        <span class="btn-icon">▶</span> Start
+      </button>
+      <button id="pauseBtn" class="btn btn-pause" disabled>
+        <span class="btn-icon">❙❙</span> Pause
+      </button>
+      <button id="resumeBtn" class="btn btn-resume" disabled>
+        <span class="btn-icon">▶</span> Resume
+      </button>
+      <button id="lapBtn" class="btn btn-lap" disabled>
+        <span class="btn-icon">⚑</span> Lap
+      </button>
+      <button id="resetBtn" class="btn btn-reset">
+        <span class="btn-icon">↺</span> Reset
+      </button>
+    </div>
+
+    <!-- Laps Section -->
+    <section class="laps-section">
+      <div class="laps-header">
+        <h2>Laps</h2>
+        <button id="clearLapsBtn" class="btn btn-clear">Clear</button>
+      </div>
+      <ul id="lapsList" class="laps-list">
+        <!-- Lap items will be inserted here dynamically -->
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
